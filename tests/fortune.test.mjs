@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
 import { getFortune, ornaments } from '../src/lib/fortune.ts'
-import { fortuneHandler } from '../server/fortune.ts'
+import { fortuneHandler } from '../api/fortune.ts'
 
 const words = ['熬夜冠军', '暴富失败', '健身达人']
 const example = { title:'好运收藏家', message:'愿你的努力都在明年开花。', lucky:'勇气', score:91 }
@@ -33,8 +33,9 @@ test('有效签文会展示，畸形响应、越界指数、超时和服务错�
   while(queue.length) assert.match((await getFortune(words,0)).message,/熬夜冠军/)
 })
 
-async function request(env,body) {
+async function request(env,body,parsed=false) {
   const req=Readable.from([JSON.stringify(body)])
+  if (parsed) req.body=body
   req.method='POST'
   req.headers={'content-type':'application/json'}
   const res={
@@ -45,6 +46,18 @@ async function request(env,body) {
   await fortuneHandler(env)(req,res)
   return res
 }
+
+test('Vercel 已解析的 JSON 对象仍执行校验，缺少密钥时不调用上游',async t=>{
+  const upstream=t.mock.method(globalThis,'fetch',async()=>Response.json({
+    choices:[{message:{content:JSON.stringify(example)}}]
+  }))
+  const env={VITE_API_KEY:'test-only'}
+  assert.equal((await request({},words,true)).status,204)
+  assert.equal((await request(env,['invalid'],true)).status,400)
+  const result=await request(env,words,true)
+  assert.deepEqual(JSON.parse(result.payload),example)
+  assert.equal(upstream.mock.calls.length,1)
+})
 
 test('服务端按 OpenAI Chat Completions 发送，密钥只出现在上游鉴权头',async t=>{
   const env={VITE_API_KEY:'test-only', VITE_API_BASE_URL:'https://provider.invalid/v1/', VITE_API_MODEL:'mock'}

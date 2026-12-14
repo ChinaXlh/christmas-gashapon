@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type ViteDevServer, type PreviewServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { fortuneHandler } from './server/fortune.ts'
+import { fortuneHandler } from './api/fortune.ts'
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')

@@ -1,0 +1,13 @@
+.env
+.env.*
+.git/
+.vercel/
+node_modules/
+dist/
+docs/
+video/
+*.local
+*.zip
+*.pem
+*.key
+*.log

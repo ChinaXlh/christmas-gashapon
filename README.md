@@ -40,7 +40,7 @@ src/
     audio.ts             Web Audio 音效
     fortune.ts           签文请求、内容校验与本地降级
     save.ts              签文和实时挂件导出为 PNG
-server/fortune.ts        OpenAI 兼容服务代理
+api/fortune.ts           Vercel 函数和本地 OpenAI 兼容服务代理
 tests/fortune.test.mjs   本地签文、接口格式和容错测试
 vite.config.ts           React、Tailwind、服务端路由
 .env.example             可选 AI 配置样例
@@ -65,7 +65,13 @@ VITE_API_MODEL=gpt-4o-mini
 
 启用后向同源 POST /api/fortune 提交三个关键词，服务端按 Chat Completions 格式转发。请求失败、超时、响应无法解析或字段无效时，自动生成本地签文。模型输出只作为文本显示。
 
-开发服务和本地预览自带代理。修改配置后需重新构建预览版本。纯静态托管 dist 可以使用本地签文。要在公网使用 AI，构建时需启用 AI 配置，并在服务端挂载 server/fortune.ts 的 fortuneHandler 到 /api/fortune，传入服务端环境变量，按需配置访问限制和配额。请勿把 Vite 的开发或预览服务直接暴露到公网。
+开发服务和本地预览自带代理。修改配置后需重新构建预览版本。纯静态托管 dist 可以使用本地签文。
+
+## 部署到 Vercel
+
+在 Vercel 导入仓库，选择根目录和 Vite 框架，构建命令为 `npm run build`，产物目录为 `dist`。首次部署可将环境变量留空，浏览器会在本地生成签文。
+
+如需在线签文，请先为公开接口设置访问频率限制和服务商消费限额，再在 Vercel 项目设置中添加上述三个环境变量，重新部署。Vercel 会将 `api/fortune.ts` 部署为同源函数。访客的关键词会发给所配置的模型服务。不要把本机的 .env 上传到仓库或作为静态文件发布。
 
 ## 检查和预览
 
