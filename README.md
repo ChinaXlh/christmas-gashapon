@@ -1,5 +1,7 @@
 # 2027 圣诞盲盒扭蛋机 · Christmas Gashapon
 
+**简体中文** · [English](README.en.md) · [繁體中文](README.zh-TW.md)
+
 写下属于 2026 年的三个关键词，转动金色旋钮，抽取一枚 3D 圣诞挂件和一张可以保存的新年运势签。无需 API 密钥即可体验完整流程。
 
 [一分钟介绍视频与下载](https://github.com/ChinaXlh/christmas-gashapon/releases) · [可选 AI 配置](#可选的-ai-签文) · [MIT 许可证](LICENSE)
