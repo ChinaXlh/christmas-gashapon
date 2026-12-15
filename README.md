@@ -4,7 +4,7 @@
 
 写下属于 2026 年的三个关键词，转动金色旋钮，抽取一枚 3D 圣诞挂件和一张可以保存的新年运势签。无需 API 密钥即可体验完整流程。
 
-[一分钟介绍视频与下载](https://github.com/ChinaXlh/christmas-gashapon/releases) · [可选 AI 配置](#可选的-ai-签文) · [MIT 许可证](LICENSE)
+[一分钟介绍视频与下载](https://github.com/ChinaXlh/christmas-gashapon/releases) · [项目与签文提示词](docs/prompts.md) · [可选 AI 配置](#可选的-ai-签文) · [MIT 许可证](LICENSE)
 
 ![雪村背景中的红金扭蛋机和关键词输入面板](docs/preview.jpg)
 
